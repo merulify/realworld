@@ -121,5 +121,5 @@ Conduit is a social blogging platform where authenticated users create markdown 
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+shell commands, and other important information, read specs/001-article-drafts/plan.md
 <!-- SPECKIT END -->

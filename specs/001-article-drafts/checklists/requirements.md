@@ -31,4 +31,4 @@
 
 ## Notes
 
-- Validated on initial draft with no clarification questions required.
+- Validated after a clarification pass that resolved draft ordering, pagination, and publish-transition behavior with repository-consistent defaults.

@@ -5,6 +5,13 @@
 **Status**: Draft  
 **Input**: User description: "Specify the feature of drafting articles. When writing an article you should gain an extra option besides publishing the article that allows you to save the article as draft. Logged in users should also have an overviewpage with drafts that they can continue working on. This page should be accesible from the main menu (for logged in users). A draft should follow the same validation rules as for a normal article."
 
+## Clarifications
+
+### Session 2026-06-04
+
+- Q: How should the drafts overview be ordered and paged? → A: Show only the current user's drafts, ordered by most recently updated first, using the existing article-list pagination defaults.
+- Q: What happens to a draft when it is published? → A: Publishing transitions the same owned draft into a normal published article so it disappears from draft-only views immediately.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Save An Article Draft (Priority: P1)
@@ -33,7 +40,7 @@ As a logged-in author, I can open a drafts overview page from the main menu so I
 
 **Why this priority**: Authors need a reliable way to find saved drafts, otherwise the save action is difficult to reuse.
 
-**Independent Test**: A logged-in user with at least one draft can navigate from the main menu to the drafts overview and see only their own drafts; a logged-in user with no drafts sees an empty state.
+**Independent Test**: A logged-in user with at least one draft can navigate from the main menu to the drafts overview, see only their own drafts ordered by most recently updated first, and move through additional pages when needed; a logged-in user with no drafts sees an empty state.
 
 **Authentication / Authorization**: Authenticated users only. Each user can see only their own drafts. Guests do not see the menu entry and cannot open the drafts overview.
 
@@ -41,9 +48,10 @@ As a logged-in author, I can open a drafts overview page from the main menu so I
 
 **Acceptance Scenarios**:
 
-1. **Given** a logged-in user has one or more saved drafts, **When** they open the main menu and choose the drafts entry, **Then** the system shows an overview page listing only that user's drafts.
+1. **Given** a logged-in user has one or more saved drafts, **When** they open the main menu and choose the drafts entry, **Then** the system shows an overview page listing only that user's drafts ordered by most recently updated first.
 2. **Given** a logged-in user has no drafts, **When** they open the drafts overview page, **Then** the system shows an empty state that explains there are no saved drafts yet.
 3. **Given** a guest user browses the application, **When** they view the main menu or try to open the drafts overview page directly, **Then** the drafts page remains inaccessible until they authenticate.
+4. **Given** a logged-in user has more drafts than fit on one page, **When** they move through the drafts overview, **Then** the system applies the existing article-list pagination defaults while still showing only that user's drafts.
 
 ---
 
@@ -63,7 +71,7 @@ As a logged-in author, I can open a saved draft from the drafts overview, contin
 
 1. **Given** a logged-in user has a saved draft, **When** they open it from the drafts overview, **Then** the editor loads the draft's saved article values for continued editing.
 2. **Given** a logged-in user edits one of their drafts, **When** they save it again, **Then** the system updates the same draft rather than creating a separate published article.
-3. **Given** a logged-in user finishes editing a valid draft, **When** they choose to publish it, **Then** the system publishes the article through the normal article flow and removes it from their draft-only overview.
+3. **Given** a logged-in user finishes editing a valid draft, **When** they choose to publish it, **Then** the system publishes the same draft as a normal article and removes it from their draft-only overview.
 4. **Given** a user tries to open or update a draft they do not own, **When** the request is processed, **Then** the system denies access and leaves the draft unchanged.
 
 ---
@@ -75,6 +83,7 @@ As a logged-in author, I can open a saved draft from the drafts overview, contin
 - What happens when an authenticated user lacks ownership or permission for the action? The system must deny access to another user's drafts and must not expose draft content.
 - What happens when a user publishes a draft and then returns to the drafts overview? The published article must no longer appear in the draft-only overview.
 - What happens when a user has many drafts? The overview must remain usable and consistently list only draft items.
+- What happens when multiple drafts exist? The drafts overview must show the most recently updated drafts first and preserve that order across pagination.
 
 ## Requirements *(mandatory)*
 
@@ -89,14 +98,16 @@ As a logged-in author, I can open a saved draft from the drafts overview, contin
 - **FR-007**: The system MUST allow an authenticated user to publish one of their valid drafts through the normal article publishing flow.
 - **FR-008**: The system MUST require authentication for every draft create, view, edit, and publish-from-draft action.
 - **FR-009**: The system MUST prevent users from viewing or modifying drafts they do not own.
-- **FR-010**: The system MUST define the authentication state required for each user-facing flow and API interaction.
-- **FR-011**: The system MUST define the authorization rules for each protected action, including ownership and permission failures.
-- **FR-012**: The system MUST define the unit-test evidence required for every affected backend handler/validator and frontend component/service.
+- **FR-010**: The system MUST order the drafts overview by most recently updated draft first and use the existing article-list pagination defaults.
+- **FR-011**: The system MUST publish a draft by transitioning the same owned draft into a normal published article so it no longer appears in draft-only views.
+- **FR-012**: The system MUST define the authentication state required for each user-facing flow and API interaction.
+- **FR-013**: The system MUST define the authorization rules for each protected action, including ownership and permission failures.
+- **FR-014**: The system MUST define the unit-test evidence required for every affected backend handler/validator and frontend component/service.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Draft Article**: An author-owned article entry that satisfies normal article validation but is not yet publicly published and can later be resumed or published.
-- **Draft Overview Item**: A summary of a user's saved draft used for the private drafts listing, including enough identifying information to reopen the draft for editing.
+- **Draft Article**: An author-owned article entry that satisfies normal article validation, remains private until publication, tracks last-updated ordering for the drafts overview, and later transitions into a normal published article.
+- **Draft Overview Item**: A summary of a user's saved draft used for the private drafts listing, including enough identifying information to reopen the draft for editing and to present drafts in most-recently-updated order.
 
 ## Success Criteria *(mandatory)*
 
@@ -115,3 +126,4 @@ As a logged-in author, I can open a saved draft from the drafts overview, contin
 - Drafts are private to their owners and are not visible on public article lists, profile pages, or tag-based discovery until published.
 - The main menu already has a logged-in navigation area where a drafts link can be added without redefining the broader menu structure.
 - The drafts overview page can use the same general article summary patterns already familiar to signed-in users, provided it remains clearly draft-specific.
+- The drafts overview reuses the existing article-list pagination defaults instead of introducing a draft-specific paging model.
