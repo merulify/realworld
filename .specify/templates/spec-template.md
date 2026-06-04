@@ -28,6 +28,10 @@
 
 **Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
 
+**Authentication / Authorization**: [State whether the flow is guest, authenticated, or owner-restricted, and identify any permission rules]
+
+**Required Test Evidence**: [List the backend unit tests and/or frontend component or service tests that must exist for this story]
+
 **Acceptance Scenarios**:
 
 1. **Given** [initial state], **When** [action], **Then** [expected outcome]
@@ -43,6 +47,10 @@
 
 **Independent Test**: [Describe how this can be tested independently]
 
+**Authentication / Authorization**: [State whether the flow is guest, authenticated, or owner-restricted, and identify any permission rules]
+
+**Required Test Evidence**: [List the backend unit tests and/or frontend component or service tests that must exist for this story]
+
 **Acceptance Scenarios**:
 
 1. **Given** [initial state], **When** [action], **Then** [expected outcome]
@@ -56,6 +64,10 @@
 **Why this priority**: [Explain the value and why it has this priority level]
 
 **Independent Test**: [Describe how this can be tested independently]
+
+**Authentication / Authorization**: [State whether the flow is guest, authenticated, or owner-restricted, and identify any permission rules]
+
+**Required Test Evidence**: [List the backend unit tests and/or frontend component or service tests that must exist for this story]
 
 **Acceptance Scenarios**:
 
@@ -74,6 +86,8 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- What happens when a guest attempts an authenticated-only action?
+- What happens when an authenticated user lacks ownership or permission for the action?
 
 ## Requirements *(mandatory)*
 
@@ -90,10 +104,14 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+- **FR-006**: System MUST define the authentication state required for each user-facing flow and API interaction.
+- **FR-007**: System MUST define the authorization rules for each protected action, including ownership and permission failures.
+- **FR-008**: System MUST define the unit-test evidence required for every affected backend handler/validator and frontend component/service.
+
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-009**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-010**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
 ### Key Entities *(include if feature involves data)*
 
@@ -126,3 +144,4 @@
 - [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+- [Assumption about auth defaults, e.g., "Existing JWT authentication and ownership rules remain in force unless this feature says otherwise"]

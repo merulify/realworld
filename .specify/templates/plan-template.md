@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Backend impact is identified, and the plan names the required unit tests in
+  `backend/tests/Conduit.UnitTests/` for every affected handler, validator,
+  domain rule, or authorization path.
+- Frontend impact is identified, and the plan names the required co-located
+  `*.spec.ts` tests for every affected component or service.
+- Authentication, authorization, and guest-versus-authenticated behavior are
+  explicitly analyzed for each user story and affected API or UI flow.
+- Validation commands are listed for each affected stack, including backend
+  build and unit tests, frontend build and unit tests, and any justified
+  exceptions.
+- Any constitution deviation is recorded in Complexity Tracking with a specific
+  reason and a rejected simpler alternative.
 
 ## Project Structure
 

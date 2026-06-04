@@ -63,6 +63,7 @@ Conduit is a social blogging platform where authenticated users create markdown 
 4. **Validation**: Specify required fields and validation rules
 5. **Empty States**: Define behavior when lists or collections are empty
 6. **Error Handling**: Specify error states and user-facing messages
+7. **Authorization**: Explicitly document ownership checks, forbidden cases, and guest behavior even when access stays unchanged
 
 ### When Modifying Existing Features
 1. **Check Specifications**: Reference feature spec in `.github/specs/<feature>/spec.md`
@@ -103,7 +104,7 @@ Conduit is a social blogging platform where authenticated users create markdown 
 5. **Notes**: Run integration tests separately from unit tests. Ensure test data isolation and cleanup between runs to keep results deterministic.
 
 ### Frontend Unit Testing
-1. Frontend unit test must be written for services
+1. Frontend unit tests must be written for components and services when their behavior changes
 2. **Co-location**: All frontend unit tests must be co-located with the source files they test
    - Place test files in the same directory as the source file
    - Example: `components/button.component.ts` → `components/button.component.spec.ts`
