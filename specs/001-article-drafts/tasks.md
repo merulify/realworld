@@ -22,9 +22,9 @@ description: "Task list for implementing article drafts"
 
 **Purpose**: Create the implementation file surfaces needed for the feature across backend and frontend.
 
-- [ ] T001 Create draft handler file scaffolding in `backend/src/Conduit/Features/Articles/DraftCreate.cs`, `backend/src/Conduit/Features/Articles/DraftEdit.cs`, `backend/src/Conduit/Features/Articles/DraftList.cs`, `backend/src/Conduit/Features/Articles/DraftDetails.cs`, and `backend/src/Conduit/Features/Articles/DraftPublish.cs`
-- [ ] T002 [P] Create draft page scaffolding in `frontend/src/app/features/article/pages/drafts/drafts.component.ts`, `frontend/src/app/features/article/pages/drafts/drafts.component.html`, and `frontend/src/app/features/article/pages/drafts/drafts.component.spec.ts`
-- [ ] T003 [P] Create shared draft test scaffolding in `frontend/src/app/core/layout/header.component.spec.ts`, `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`, `frontend/src/app/features/article/components/article-list.component.spec.ts`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftEditHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftListHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftDetailsHandlerTests.cs`, and `backend/tests/Conduit.UnitTests/Features/Articles/DraftPublishHandlerTests.cs`
+- [X] T001 Create draft handler file scaffolding in `backend/src/Conduit/Features/Articles/DraftCreate.cs`, `backend/src/Conduit/Features/Articles/DraftEdit.cs`, `backend/src/Conduit/Features/Articles/DraftList.cs`, `backend/src/Conduit/Features/Articles/DraftDetails.cs`, and `backend/src/Conduit/Features/Articles/DraftPublish.cs`
+- [X] T002 [P] Create draft page scaffolding in `frontend/src/app/features/article/pages/drafts/drafts.component.ts`, `frontend/src/app/features/article/pages/drafts/drafts.component.html`, and `frontend/src/app/features/article/pages/drafts/drafts.component.spec.ts`
+- [X] T003 [P] Create shared draft test scaffolding in `frontend/src/app/core/layout/header.component.spec.ts`, `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`, `frontend/src/app/features/article/components/article-list.component.spec.ts`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftEditHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftListHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftDetailsHandlerTests.cs`, and `backend/tests/Conduit.UnitTests/Features/Articles/DraftPublishHandlerTests.cs`
 
 ---
 
@@ -34,11 +34,11 @@ description: "Task list for implementing article drafts"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T004 Add `IsDraft` to `backend/src/Conduit/Domain/Article.cs` and create the corresponding EF migration files in `backend/src/Conduit/Migrations/`
-- [ ] T005 [P] Exclude drafts from public article queries in `backend/src/Conduit/Features/Articles/List.cs` and `backend/src/Conduit/Features/Articles/Details.cs`
-- [ ] T006 [P] Enforce backend author ownership in `backend/src/Conduit/Features/Articles/Edit.cs` and `backend/src/Conduit/Features/Articles/Delete.cs`
-- [ ] T007 [P] Extend draft-aware frontend contracts in `frontend/src/app/features/article/models/article.model.ts`, `frontend/src/app/features/article/models/article-list-config.model.ts`, and `frontend/src/app/features/article/services/articles.service.ts`
-- [ ] T008 Add authenticated draft route wiring in `frontend/src/app/app.routes.ts` and endpoint registrations in `backend/src/Conduit/Features/Articles/ArticlesController.cs`
+- [X] T004 Add `IsDraft` to `backend/src/Conduit/Domain/Article.cs` and create the corresponding EF migration files in `backend/src/Conduit/Migrations/`
+- [X] T005 [P] Exclude drafts from public article queries in `backend/src/Conduit/Features/Articles/List.cs` and `backend/src/Conduit/Features/Articles/Details.cs`
+- [X] T006 [P] Enforce backend author ownership in `backend/src/Conduit/Features/Articles/Edit.cs` and `backend/src/Conduit/Features/Articles/Delete.cs`
+- [X] T007 [P] Extend draft-aware frontend contracts in `frontend/src/app/features/article/models/article.model.ts`, `frontend/src/app/features/article/models/article-list-config.model.ts`, and `frontend/src/app/features/article/services/articles.service.ts`
+- [X] T008 Add authenticated draft route wiring in `frontend/src/app/app.routes.ts` and endpoint registrations in `backend/src/Conduit/Features/Articles/ArticlesController.cs`
 
 **Checkpoint**: Draft schema, privacy boundaries, and shared service contracts are ready.
 
@@ -54,18 +54,18 @@ description: "Task list for implementing article drafts"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T009 [P] [US1] Add backend validator coverage for draft save rules in `backend/tests/Conduit.UnitTests/Features/Articles/CreateArticleDataValidatorTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateCommandValidatorTests.cs`
-- [ ] T010 [P] [US1] Add backend handler tests for draft create and draft update flows in `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftEditHandlerTests.cs`
-- [ ] T011 [P] [US1] Add frontend draft-save coverage in `frontend/src/app/features/article/services/articles.service.spec.ts` and `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`
-- [ ] T012 [US1] Add guest and non-owner authorization tests for draft save/update in `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftEditHandlerTests.cs`
+- [X] T009 [P] [US1] Add backend validator coverage for draft save rules in `backend/tests/Conduit.UnitTests/Features/Articles/CreateArticleDataValidatorTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateCommandValidatorTests.cs`
+- [X] T010 [P] [US1] Add backend handler tests for draft create and draft update flows in `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftEditHandlerTests.cs`
+- [X] T011 [P] [US1] Add frontend draft-save coverage in `frontend/src/app/features/article/services/articles.service.spec.ts` and `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`
+- [X] T012 [US1] Add guest and non-owner authorization tests for draft save/update in `backend/tests/Conduit.UnitTests/Features/Articles/DraftCreateHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftEditHandlerTests.cs`
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement the authenticated draft-create endpoint with shared validation in `backend/src/Conduit/Features/Articles/DraftCreate.cs` and `backend/src/Conduit/Features/Articles/ArticlesController.cs`
-- [ ] T014 [US1] Implement owner-scoped draft update behavior and `UpdatedAt` handling in `backend/src/Conduit/Features/Articles/DraftEdit.cs`
-- [ ] T015 [US1] Add draft create/update methods to `frontend/src/app/features/article/services/articles.service.ts`
-- [ ] T016 [US1] Add the `Save Draft` editor action and submit branching in `frontend/src/app/features/article/pages/editor/editor.component.ts` and `frontend/src/app/features/article/pages/editor/editor.component.html`
-- [ ] T017 [US1] Keep draft-save validation and error rendering aligned with publish behavior in `frontend/src/app/features/article/pages/editor/editor.component.ts` and `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`
+- [X] T013 [US1] Implement the authenticated draft-create endpoint with shared validation in `backend/src/Conduit/Features/Articles/DraftCreate.cs` and `backend/src/Conduit/Features/Articles/ArticlesController.cs`
+- [X] T014 [US1] Implement owner-scoped draft update behavior and `UpdatedAt` handling in `backend/src/Conduit/Features/Articles/DraftEdit.cs`
+- [X] T015 [US1] Add draft create/update methods to `frontend/src/app/features/article/services/articles.service.ts`
+- [X] T016 [US1] Add the `Save Draft` editor action and submit branching in `frontend/src/app/features/article/pages/editor/editor.component.ts` and `frontend/src/app/features/article/pages/editor/editor.component.html`
+- [X] T017 [US1] Keep draft-save validation and error rendering aligned with publish behavior in `frontend/src/app/features/article/pages/editor/editor.component.ts` and `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`
 
 **Checkpoint**: Authenticated authors can save valid drafts privately from the editor and receive the same validation failures as publish.
 
@@ -79,16 +79,16 @@ description: "Task list for implementing article drafts"
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T018 [P] [US2] Add backend list-query coverage for owner-filtered drafts in `backend/tests/Conduit.UnitTests/Features/Articles/DraftListHandlerTests.cs`
-- [ ] T019 [P] [US2] Add frontend navigation and drafts-overview tests in `frontend/src/app/core/layout/header.component.spec.ts`, `frontend/src/app/features/article/pages/drafts/drafts.component.spec.ts`, and `frontend/src/app/features/article/components/article-list.component.spec.ts`
-- [ ] T020 [US2] Add guest-access and private-list authorization coverage in `backend/tests/Conduit.UnitTests/Features/Articles/DraftListHandlerTests.cs`
+- [X] T018 [P] [US2] Add backend list-query coverage for owner-filtered drafts in `backend/tests/Conduit.UnitTests/Features/Articles/DraftListHandlerTests.cs`
+- [X] T019 [P] [US2] Add frontend navigation and drafts-overview tests in `frontend/src/app/core/layout/header.component.spec.ts`, `frontend/src/app/features/article/pages/drafts/drafts.component.spec.ts`, and `frontend/src/app/features/article/components/article-list.component.spec.ts`
+- [X] T020 [US2] Add guest-access and private-list authorization coverage in `backend/tests/Conduit.UnitTests/Features/Articles/DraftListHandlerTests.cs`
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Implement the owner-scoped draft list endpoint in `backend/src/Conduit/Features/Articles/DraftList.cs` and `backend/src/Conduit/Features/Articles/ArticlesController.cs`
-- [ ] T022 [US2] Implement the authenticated drafts overview route and page in `frontend/src/app/app.routes.ts`, `frontend/src/app/features/article/pages/drafts/drafts.component.ts`, and `frontend/src/app/features/article/pages/drafts/drafts.component.html`
-- [ ] T023 [US2] Add the authenticated `Drafts` navigation item in `frontend/src/app/core/layout/header.component.html` and `frontend/src/app/core/layout/header.component.spec.ts`
-- [ ] T024 [US2] Integrate draft pagination, ordering, and empty-state rendering in `frontend/src/app/features/article/pages/drafts/drafts.component.ts` and `frontend/src/app/features/article/components/article-list.component.ts`
+- [X] T021 [US2] Implement the owner-scoped draft list endpoint in `backend/src/Conduit/Features/Articles/DraftList.cs` and `backend/src/Conduit/Features/Articles/ArticlesController.cs`
+- [X] T022 [US2] Implement the authenticated drafts overview route and page in `frontend/src/app/app.routes.ts`, `frontend/src/app/features/article/pages/drafts/drafts.component.ts`, and `frontend/src/app/features/article/pages/drafts/drafts.component.html`
+- [X] T023 [US2] Add the authenticated `Drafts` navigation item in `frontend/src/app/core/layout/header.component.html` and `frontend/src/app/core/layout/header.component.spec.ts`
+- [X] T024 [US2] Integrate draft pagination, ordering, and empty-state rendering in `frontend/src/app/features/article/pages/drafts/drafts.component.ts` and `frontend/src/app/features/article/components/article-list.component.ts`
 
 **Checkpoint**: Authenticated users can reach a private, paginated drafts overview from the main menu and guests cannot access it.
 
@@ -102,17 +102,17 @@ description: "Task list for implementing article drafts"
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T025 [P] [US3] Add backend coverage for draft load and publish flows in `backend/tests/Conduit.UnitTests/Features/Articles/DraftDetailsHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftPublishHandlerTests.cs`
-- [ ] T026 [P] [US3] Add frontend resume-and-publish coverage in `frontend/src/app/features/article/services/articles.service.spec.ts`, `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`, and `frontend/src/app/features/article/pages/drafts/drafts.component.spec.ts`
-- [ ] T027 [US3] Add unauthorized draft load/publish coverage in `backend/tests/Conduit.UnitTests/Features/Articles/DraftDetailsHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftPublishHandlerTests.cs`, and `backend/tests/Conduit.UnitTests/Features/Articles/EditHandlerTests.cs`
+- [X] T025 [P] [US3] Add backend coverage for draft load and publish flows in `backend/tests/Conduit.UnitTests/Features/Articles/DraftDetailsHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DraftPublishHandlerTests.cs`
+- [X] T026 [P] [US3] Add frontend resume-and-publish coverage in `frontend/src/app/features/article/services/articles.service.spec.ts`, `frontend/src/app/features/article/pages/editor/editor.component.spec.ts`, and `frontend/src/app/features/article/pages/drafts/drafts.component.spec.ts`
+- [X] T027 [US3] Add unauthorized draft load/publish coverage in `backend/tests/Conduit.UnitTests/Features/Articles/DraftDetailsHandlerTests.cs`, `backend/tests/Conduit.UnitTests/Features/Articles/DraftPublishHandlerTests.cs`, and `backend/tests/Conduit.UnitTests/Features/Articles/EditHandlerTests.cs`
 
 ### Implementation for User Story 3
 
-- [ ] T028 [US3] Implement the owner-scoped draft details endpoint in `backend/src/Conduit/Features/Articles/DraftDetails.cs` and `backend/src/Conduit/Features/Articles/ArticlesController.cs`
-- [ ] T029 [US3] Implement draft publish transition and timestamp restamping in `backend/src/Conduit/Features/Articles/DraftPublish.cs`
-- [ ] T030 [US3] Add draft details and publish methods to `frontend/src/app/features/article/services/articles.service.ts`
-- [ ] T031 [US3] Load owned drafts into the existing editor flow in `frontend/src/app/features/article/pages/editor/editor.component.ts`
-- [ ] T032 [US3] Link draft overview items to resume editing and publish completion behavior in `frontend/src/app/features/article/pages/drafts/drafts.component.ts` and `frontend/src/app/features/article/pages/drafts/drafts.component.html`
+- [X] T028 [US3] Implement the owner-scoped draft details endpoint in `backend/src/Conduit/Features/Articles/DraftDetails.cs` and `backend/src/Conduit/Features/Articles/ArticlesController.cs`
+- [X] T029 [US3] Implement draft publish transition and timestamp restamping in `backend/src/Conduit/Features/Articles/DraftPublish.cs`
+- [X] T030 [US3] Add draft details and publish methods to `frontend/src/app/features/article/services/articles.service.ts`
+- [X] T031 [US3] Load owned drafts into the existing editor flow in `frontend/src/app/features/article/pages/editor/editor.component.ts`
+- [X] T032 [US3] Link draft overview items to resume editing and publish completion behavior in `frontend/src/app/features/article/pages/drafts/drafts.component.ts` and `frontend/src/app/features/article/pages/drafts/drafts.component.html`
 
 **Checkpoint**: Owned drafts can be resumed and published end-to-end without exposing private draft content to other users.
 
@@ -122,10 +122,10 @@ description: "Task list for implementing article drafts"
 
 **Purpose**: Finish regression coverage, documentation alignment, and required validation gates across the feature.
 
-- [ ] T033 [P] Add public-surface regression coverage for excluding drafts in `backend/tests/Conduit.UnitTests/Features/Articles/ListHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DetailsHandlerTests.cs`
-- [ ] T034 [P] Update feature walkthrough details in `specs/001-article-drafts/quickstart.md` and `specs/001-article-drafts/plan.md` if implementation paths or UX copy change during delivery
-- [ ] T035 Run backend validation commands referenced by `specs/001-article-drafts/quickstart.md`
-- [ ] T036 Run frontend validation commands referenced by `specs/001-article-drafts/quickstart.md`
+- [X] T033 [P] Add public-surface regression coverage for excluding drafts in `backend/tests/Conduit.UnitTests/Features/Articles/ListHandlerTests.cs` and `backend/tests/Conduit.UnitTests/Features/Articles/DetailsHandlerTests.cs`
+- [X] T034 [P] Update feature walkthrough details in `specs/001-article-drafts/quickstart.md` and `specs/001-article-drafts/plan.md` if implementation paths or UX copy change during delivery
+- [X] T035 Run backend validation commands referenced by `specs/001-article-drafts/quickstart.md`
+- [X] T036 Run frontend validation commands referenced by `specs/001-article-drafts/quickstart.md`
 
 ---
 

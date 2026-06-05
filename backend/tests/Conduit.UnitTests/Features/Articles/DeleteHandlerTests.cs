@@ -4,20 +4,25 @@ using System.Threading;
 using System.Threading.Tasks;
 using Conduit.Domain;
 using Conduit.Features.Articles;
+using Conduit.Infrastructure;
 using Conduit.Infrastructure.Errors;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 using Xunit;
 
 namespace Conduit.UnitTests.Features.Articles;
 
 public class DeleteHandlerTests : HandlerTestBase
 {
+    private readonly Mock<ICurrentUserAccessor> _currentUserAccessor;
     private readonly Delete.QueryHandler _handler;
 
     public DeleteHandlerTests()
     {
-        _handler = new Delete.QueryHandler(Context);
+        _currentUserAccessor = new Mock<ICurrentUserAccessor>();
+        _currentUserAccessor.Setup(x => x.GetCurrentUsername()).Returns("testuser");
+        _handler = new Delete.QueryHandler(Context, _currentUserAccessor.Object);
     }
 
     [Fact]
@@ -134,7 +139,7 @@ public class DeleteHandlerTests : HandlerTestBase
         // Arrange
         var author = new Person
         {
-            Username = "author",
+            Username = "testuser",
             Email = "author@example.com"
         };
 
@@ -195,7 +200,7 @@ public class DeleteHandlerTests : HandlerTestBase
         // Arrange
         var author = new Person
         {
-            Username = "author",
+            Username = "testuser",
             Email = "author@example.com"
         };
 
@@ -248,5 +253,36 @@ public class DeleteHandlerTests : HandlerTestBase
         // Commenter should still exist
         var commenterStillExists = await Context.Persons.FindAsync(commenter.PersonId);
         commenterStillExists.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task Handle_ShouldThrowForbidden_WhenUserDoesNotOwnArticle()
+    {
+        // Arrange
+        var owner = new Person { Username = "owner", Email = "owner@example.com" };
+        Context.Persons.Add(owner);
+
+        var article = new Article
+        {
+            Title = "Owned Article",
+            Slug = "owned-article",
+            Description = "Test",
+            Body = "Test",
+            Author = owner,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+        Context.Articles.Add(article);
+        await Context.SaveChangesAsync();
+
+        // Current user is "testuser", not "owner"
+        var command = new Delete.Command(Slug: "owned-article");
+
+        // Act & Assert
+        var exception = await Assert.ThrowsAsync<RestException>(
+            async () => await _handler.Handle(command, CancellationToken.None)
+        );
+
+        exception.Code.Should().Be(System.Net.HttpStatusCode.Forbidden);
     }
 }

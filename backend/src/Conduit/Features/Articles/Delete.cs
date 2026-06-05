@@ -1,6 +1,7 @@
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
+using Conduit.Domain;
 using Conduit.Infrastructure;
 using Conduit.Infrastructure.Errors;
 using FluentValidation;
@@ -18,12 +19,13 @@ public class Delete
         public CommandValidator() => RuleFor(x => x.Slug).NotNull().NotEmpty();
     }
 
-    public class QueryHandler(ConduitContext context) : IRequestHandler<Command>
+    public class QueryHandler(ConduitContext context, ICurrentUserAccessor currentUserAccessor)
+        : IRequestHandler<Command>
     {
         public async Task Handle(Command message, CancellationToken cancellationToken)
         {
             var article =
-                await context.Articles.FirstOrDefaultAsync(
+                await context.Articles.Include(x => x.Author).FirstOrDefaultAsync(
                     x => x.Slug == message.Slug,
                     cancellationToken
                 )
@@ -31,6 +33,14 @@ public class Delete
                     HttpStatusCode.NotFound,
                     new { Article = Constants.NOT_FOUND }
                 );
+
+            if (article.Author?.Username != currentUserAccessor.GetCurrentUsername())
+            {
+                throw new RestException(
+                    HttpStatusCode.Forbidden,
+                    new { Article = "Forbidden" }
+                );
+            }
 
             context.Articles.Remove(article);
             await context.SaveChangesAsync(cancellationToken);

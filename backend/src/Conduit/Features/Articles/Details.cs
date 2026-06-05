@@ -28,7 +28,7 @@ public class Details
             var article = await context
                 .Articles.GetAllData()
                 .AsTracking()
-                .FirstOrDefaultAsync(x => x.Slug == message.Slug, cancellationToken);
+                .FirstOrDefaultAsync(x => x.Slug == message.Slug && !x.IsDraft, cancellationToken);
 
             if (article == null)
             {

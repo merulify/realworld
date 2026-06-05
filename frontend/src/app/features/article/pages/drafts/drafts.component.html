@@ -1,0 +1,46 @@
+<div class="editor-page">
+  <div class="container page">
+    <div class="row">
+      <div class="col-md-10 offset-md-1 col-xs-12">
+        <h1 class="text-xs-center">My Drafts</h1>
+
+        @if (loading() === LoadingState.LOADING) {
+          <div class="article-preview">Loading drafts...</div>
+        }
+
+        @if (loading() === LoadingState.LOADED) {
+          @if (articles().length === 0) {
+            <div class="article-preview empty-feed-message">
+              You have no saved drafts yet. Start writing and save your work as a draft!
+            </div>
+          } @else {
+            @for (article of articles(); track article.slug) {
+              <div class="article-preview">
+                <div class="article-meta">
+                  <span class="date">Last updated: {{ article.updatedAt | date }}</span>
+                </div>
+                <a [routerLink]="['/editor', article.slug]" [queryParams]="{ draft: 'true' }" class="preview-link">
+                  <h1>{{ article.title }}</h1>
+                  <p>{{ article.description }}</p>
+                  <span>Continue editing...</span>
+                </a>
+              </div>
+            }
+
+            @if (totalPages.length > 1) {
+              <nav>
+                <ul class="pagination">
+                  @for (pageNumber of totalPages; track pageNumber) {
+                    <li class="page-item" [class.active]="pageNumber === page()">
+                      <button class="page-link" (click)="setPage(pageNumber)">{{ pageNumber }}</button>
+                    </li>
+                  }
+                </ul>
+              </nav>
+            }
+          }
+        }
+      </div>
+    </div>
+  </div>
+</div>

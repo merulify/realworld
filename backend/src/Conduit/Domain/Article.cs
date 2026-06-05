@@ -41,7 +41,9 @@ public class Article
 
     public int ReadCount { get; set; }
 
-    public DateTime CreatedAt { get; init; }
+    public bool IsDraft { get; set; }
+
+    public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
 }

@@ -51,4 +51,35 @@ export class ArticlesService {
   unfavorite(slug: string): Observable<void> {
     return this.http.delete<void>(`/articles/${slug}/favorite`);
   }
+
+  createDraft(article: Partial<Article>): Observable<Article> {
+    return this.http
+      .post<{ article: Article }>('/articles/drafts', { article })
+      .pipe(map(data => data.article));
+  }
+
+  queryDrafts(config: { limit?: number; offset?: number }): Observable<{ articles: Article[]; articlesCount: number }> {
+    let params = new HttpParams();
+    if (config.limit != null) params = params.set('limit', config.limit);
+    if (config.offset != null) params = params.set('offset', config.offset);
+    return this.http.get<{ articles: Article[]; articlesCount: number }>('/articles/drafts', { params });
+  }
+
+  getDraft(slug: string): Observable<Article> {
+    return this.http
+      .get<{ article: Article }>(`/articles/drafts/${slug}`)
+      .pipe(map(data => data.article));
+  }
+
+  updateDraft(article: Partial<Article>): Observable<Article> {
+    return this.http
+      .put<{ article: Article }>(`/articles/drafts/${article.slug}`, { article })
+      .pipe(map(data => data.article));
+  }
+
+  publishDraft(article: Partial<Article>): Observable<Article> {
+    return this.http
+      .post<{ article: Article }>(`/articles/drafts/${article.slug}/publish`, { article })
+      .pipe(map(data => data.article));
+  }
 }

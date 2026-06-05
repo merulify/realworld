@@ -53,8 +53,13 @@
             </fieldset>
 
             <button class="btn btn-lg pull-xs-right btn-primary" type="button" (click)="submitForm()">
-              Publish Article
+              {{ isDraftMode() ? 'Publish Draft' : 'Publish Article' }}
             </button>
+            @if (!slug || isDraftMode()) {
+              <button class="btn btn-lg btn-secondary" type="button" (click)="saveDraft()" style="margin-right: 8px">
+                Save Draft
+              </button>
+            }
           </fieldset>
         </form>
       </div>

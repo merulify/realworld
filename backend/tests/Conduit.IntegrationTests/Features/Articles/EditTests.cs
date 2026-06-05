@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Conduit.Features.Articles;
+using Conduit.IntegrationTests.Features.Users;
 using Xunit;
 
 namespace Conduit.IntegrationTests.Features.Articles;
@@ -37,7 +38,10 @@ public class EditTests : SliceFixture
 
         var dbContext = GetDbContext();
 
-        var articleEditHandler = new Edit.Handler(dbContext);
+        var articleEditHandler = new Edit.Handler(
+            dbContext,
+            new StubCurrentUserAccessor(UserHelpers.DefaultUserName)
+        );
         var edited = await articleEditHandler.Handle(
             command,
             new System.Threading.CancellationToken()

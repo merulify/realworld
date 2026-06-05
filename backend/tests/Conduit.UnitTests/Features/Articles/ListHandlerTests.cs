@@ -358,4 +358,55 @@ public class ListHandlerTests : HandlerTestBase
         result.Should().NotBeNull();
         result.Articles.Should().BeEmpty();
     }
+
+    [Fact]
+    public async Task Handle_ShouldExcludeDrafts_FromPublicList()
+    {
+        // Arrange
+        var author = new Person { Username = "testuser", Email = "test@example.com" };
+        Context.Persons.Add(author);
+
+        var published = new Article
+        {
+            Title = "Published Article",
+            Slug = "published-article",
+            Description = "Description",
+            Body = "Body",
+            Author = author,
+            IsDraft = false,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        var draft = new Article
+        {
+            Title = "Draft Article",
+            Slug = "draft-article",
+            Description = "Description",
+            Body = "Body",
+            Author = author,
+            IsDraft = true,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        Context.Articles.AddRange(published, draft);
+        await Context.SaveChangesAsync();
+
+        var query = new List.Query(
+            Tag: null,
+            Author: null,
+            FavoritedUsername: null,
+            Limit: null,
+            Offset: null,
+            IsFeed: false
+        );
+
+        // Act
+        var result = await _handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        result.Articles.Should().HaveCount(1);
+        result.Articles[0].Slug.Should().Be("published-article");
+    }
 }

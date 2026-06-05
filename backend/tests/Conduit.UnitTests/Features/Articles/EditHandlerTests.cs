@@ -4,20 +4,25 @@ using System.Threading;
 using System.Threading.Tasks;
 using Conduit.Domain;
 using Conduit.Features.Articles;
+using Conduit.Infrastructure;
 using Conduit.Infrastructure.Errors;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 using Xunit;
 
 namespace Conduit.UnitTests.Features.Articles;
 
 public class EditHandlerTests : HandlerTestBase
 {
+    private readonly Mock<ICurrentUserAccessor> _currentUserAccessor;
     private readonly Edit.Handler _handler;
 
     public EditHandlerTests()
     {
-        _handler = new Edit.Handler(Context);
+        _currentUserAccessor = new Mock<ICurrentUserAccessor>();
+        _currentUserAccessor.Setup(x => x.GetCurrentUsername()).Returns("testuser");
+        _handler = new Edit.Handler(Context, _currentUserAccessor.Object);
     }
 
     [Fact]
@@ -241,6 +246,40 @@ public class EditHandlerTests : HandlerTestBase
         );
 
         exception.Code.Should().Be(System.Net.HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Handle_ShouldThrowForbidden_WhenUserDoesNotOwnArticle()
+    {
+        // Arrange
+        var owner = new Person { Username = "owner", Email = "owner@example.com" };
+        Context.Persons.Add(owner);
+
+        var article = new Article
+        {
+            Title = "Owned Article",
+            Slug = "owned-article",
+            Description = "Test",
+            Body = "Test",
+            Author = owner,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+        Context.Articles.Add(article);
+        await Context.SaveChangesAsync();
+
+        // Current user is "testuser", not "owner"
+        var model = new Edit.Model(
+            new Edit.ArticleData(Title: "New Title", Description: null, Body: null, TagList: null)
+        );
+        var command = new Edit.Command(model, "owned-article");
+
+        // Act & Assert
+        var exception = await Assert.ThrowsAsync<RestException>(
+            async () => await _handler.Handle(command, CancellationToken.None)
+        );
+
+        exception.Code.Should().Be(System.Net.HttpStatusCode.Forbidden);
     }
 
     [Fact]

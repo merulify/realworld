@@ -57,4 +57,43 @@ public class ArticlesController(IMediator mediator) : Controller
     [Authorize(AuthenticationSchemes = JwtIssuerOptions.Schemes)]
     public Task Delete(string slug, CancellationToken cancellationToken) =>
         mediator.Send(new Delete.Command(slug), cancellationToken);
+
+    [HttpPost("drafts")]
+    [Authorize(AuthenticationSchemes = JwtIssuerOptions.Schemes)]
+    public Task<ArticleEnvelope> CreateDraft(
+        [FromBody] DraftCreate.Command command,
+        CancellationToken cancellationToken
+    ) => mediator.Send(command, cancellationToken);
+
+    [HttpGet("drafts")]
+    [Authorize(AuthenticationSchemes = JwtIssuerOptions.Schemes)]
+    public Task<ArticlesEnvelope> GetDrafts(
+        [FromQuery] int? limit,
+        [FromQuery] int? offset,
+        CancellationToken cancellationToken
+    ) => mediator.Send(new DraftList.Query(limit, offset), cancellationToken);
+
+    [HttpGet("drafts/{slug}")]
+    [Authorize(AuthenticationSchemes = JwtIssuerOptions.Schemes)]
+    public Task<ArticleEnvelope> GetDraft(string slug, CancellationToken cancellationToken) =>
+        mediator.Send(new DraftDetails.Query(slug), cancellationToken);
+
+    [HttpPut("drafts/{slug}")]
+    [Authorize(AuthenticationSchemes = JwtIssuerOptions.Schemes)]
+    public Task<ArticleEnvelope> EditDraft(
+        string slug,
+        [FromBody] DraftEditBody body,
+        CancellationToken cancellationToken
+    ) => mediator.Send(new DraftEdit.Command(body.Article, slug), cancellationToken);
+
+    [HttpPost("drafts/{slug}/publish")]
+    [Authorize(AuthenticationSchemes = JwtIssuerOptions.Schemes)]
+    public Task<ArticleEnvelope> PublishDraft(
+        string slug,
+        [FromBody] DraftPublishBody body,
+        CancellationToken cancellationToken
+    ) => mediator.Send(new DraftPublish.Command(body.Article, slug), cancellationToken);
 }
+
+public record DraftEditBody(Create.ArticleData Article);
+public record DraftPublishBody(Create.ArticleData Article);

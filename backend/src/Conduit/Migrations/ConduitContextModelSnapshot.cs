@@ -35,6 +35,9 @@ namespace Conduit.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsDraft")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("ReadCount")
                         .HasColumnType("INTEGER");
 

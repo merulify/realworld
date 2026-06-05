@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { combineLatest } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { Errors } from '../../../../core/models/errors.model';
+import { Article } from '../../models/article.model';
 import { ArticlesService } from '../../services/articles.service';
 import { UserService } from '../../../../core/auth/services/user.service';
 import { ListErrorsComponent } from '../../../../shared/components/list-errors.component';
@@ -31,7 +32,12 @@ export default class EditorComponent implements OnInit {
 
   errors = signal<Errors | null>(null);
   isSubmitting = signal(false);
+  isDraftMode = signal(false);
   destroyRef = inject(DestroyRef);
+
+  get slug(): string | undefined {
+    return this.route.snapshot.params['slug'];
+  }
 
   constructor(
     private readonly articleService: ArticlesService,
@@ -41,8 +47,16 @@ export default class EditorComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.isDraftMode.set(this.route.snapshot.queryParams['draft'] === 'true');
+
     if (this.route.snapshot.params['slug']) {
-      combineLatest([this.articleService.get(this.route.snapshot.params['slug']), this.userService.getCurrentUser()])
+      const slug = this.route.snapshot.params['slug'];
+      const isDraft = this.isDraftMode();
+      const loadObservable: Observable<Article> = isDraft
+        ? this.articleService.getDraft(slug)
+        : this.articleService.get(slug);
+
+      combineLatest([loadObservable, this.userService.getCurrentUser()])
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(([article, { user }]) => {
           if (user.username === article.author.username) {
@@ -81,12 +95,48 @@ export default class EditorComponent implements OnInit {
       tagList: this.tagList(),
     };
 
-    const observable = slug
-      ? this.articleService.update({ ...articleData, slug })
-      : this.articleService.create(articleData);
+    let observable: Observable<Article>;
+    if (this.isDraftMode() && slug) {
+      observable = this.articleService.publishDraft({ ...articleData, slug });
+    } else if (slug) {
+      observable = this.articleService.update({ ...articleData, slug });
+    } else {
+      observable = this.articleService.create(articleData);
+    }
 
     observable.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: article => this.router.navigate(['/article/', article.slug]),
+      error: err => {
+        this.errors.set(err);
+        this.isSubmitting.set(false);
+      },
+    });
+  }
+
+  saveDraft(): void {
+    this.isSubmitting.set(true);
+    this.addTag();
+
+    const slug = this.route.snapshot.params['slug'];
+    const articleData = {
+      ...this.articleForm.value,
+      tagList: this.tagList(),
+    };
+
+    const observable: Observable<Article> =
+      slug && this.isDraftMode()
+        ? this.articleService.updateDraft({ ...articleData, slug })
+        : this.articleService.createDraft(articleData);
+
+    observable.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: article => {
+        this.isSubmitting.set(false);
+        this.isDraftMode.set(true);
+        void this.router.navigate(['/editor', article.slug], {
+          queryParams: { draft: 'true' },
+          replaceUrl: true,
+        });
+      },
       error: err => {
         this.errors.set(err);
         this.isSubmitting.set(false);
